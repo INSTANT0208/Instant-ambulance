@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b46">
+<title>Instant Ambulance | Your Emergency, Our Priority</title>
+<style>
+:root{--navy:#102b46;--blue:#174b73;--red:#df2935;--ink:#172536;--muted:#607184;--bg:#f4f7fa;--line:#e3eaf0;--white:#fff;--green:#16865b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5;box-shadow:0 3px 16px #07192a35}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px}.logo{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--red);display:grid;place-items:center;font-size:25px}
+nav{display:flex;align-items:center;gap:24px;font-size:14px;color:#e4edf5}nav a:hover{color:#fff}
+.lang{border:1px solid #ffffff66;background:transparent;color:#fff;border-radius:20px;padding:8px 12px;cursor:pointer}
+.hero{background:linear-gradient(115deg,#102b46 0%,#174b73 68%,#1e6487 100%);color:#fff;padding:66px 0 74px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center}
+.eyebrow{display:inline-block;color:#ffd6d9;background:#ffffff18;border:1px solid #ffffff30;border-radius:30px;padding:7px 13px;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+h1{font-size:clamp(38px,5vw,62px);line-height:1.06;margin:20px 0 16px;letter-spacing:-1.7px}
+.hero p{color:#dce8f2;font-size:18px;max-width:570px;margin:0 0 26px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 19px;border-radius:10px;font-weight:700;border:0;cursor:pointer;font-size:15px}
+.btn-red{background:var(--red);color:#fff}.btn-white{background:#fff;color:var(--navy)}.btn-outline{border:1px solid #ffffff70;color:#fff;background:transparent}
+.hero-art{min-height:300px;display:grid;place-items:center;position:relative}
+.ambulance-card{width:min(390px,100%);background:#fff;border-radius:24px;padding:25px;color:var(--navy);box-shadow:0 25px 60px #061a2b55;transform:rotate(2deg)}
+.ambulance-top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:15px}
+.ambulance-icon{font-size:48px}.status{font-size:11px;font-weight:800;color:var(--green);background:#e8f7f0;padding:6px 10px;border-radius:20px}
+.ambulance-card h3{margin:18px 0 5px;font-size:21px}.ambulance-card p{color:var(--muted);font-size:13px;margin:0}
+.route{display:flex;gap:12px;margin-top:20px;align-items:center;font-size:13px}.dot{width:10px;height:10px;border-radius:50%;background:var(--green)}.dot.red{background:var(--red)}
+section{padding:66px 0}.section-head{text-align:center;max-width:690px;margin:0 auto 34px}.section-head h2{font-size:34px;color:var(--navy);margin:0 0 10px}.section-head p{color:var(--muted);margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 7px 24px #102b4608}.card-icon{width:48px;height:48px;border-radius:14px;background:#edf4fa;display:grid;place-items:center;font-size:24px}.card h3{color:var(--navy);margin:16px 0 7px}.card p{color:var(--muted);font-size:14px;margin:0}
+.booking{background:#fff}.booking-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:34px;align-items:start}.booking-copy{background:var(--navy);color:#fff;border-radius:18px;padding:28px}.booking-copy h2{font-size:30px;line-height:1.15;margin:0 0 12px}.booking-copy p{color:#dce8f2}.note{font-size:12px;color:#dce8f2;border-top:1px solid #ffffff30;padding-top:14px;margin-top:20px}
+form{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:26px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:13px;font-weight:700;color:var(--navy)}
+input,select,textarea{width:100%;border:1px solid #d5dfe8;border-radius:9px;padding:12px 13px;background:#fff;font:inherit;font-size:14px;color:var(--ink)}textarea{min-height:85px;resize:vertical}
+form .btn{grid-column:1/-1;width:100%}.smallprint{grid-column:1/-1;font-size:11px;color:var(--muted);margin:0}
+.partner{background:#edf3f8}.partner-box{background:#fff;border-radius:20px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:24px;border:1px solid var(--line)}
+.partner-box h2{margin:0 0 8px;color:var(--navy);font-size:28px}.partner-box p{margin:0;color:var(--muted);max-width:650px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}.step{background:#fff;border:1px solid var(--line);padding:22px;border-radius:14px}.step:before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:800}.step h3{color:var(--navy);margin:13px 0 6px}.step p{font-size:14px;color:var(--muted);margin:0}
+footer{background:#0b2035;color:#d9e5ef;padding:34px 0}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot small{color:#aebdca}.disclaimer{font-size:12px;color:#aebdca;max-width:700px;margin-top:18px}
+@media(max-width:780px){nav{display:none}.hero{padding:48px 0}.hero-grid,.booking-grid{grid-template-columns:1fr}.hero-art{min-height:240px}.cards,.steps{grid-template-columns:1fr}.partner-box{display:block}.partner-box .btn{margin-top:18px}section{padding:50px 0}}
+@media(max-width:480px){form{grid-template-columns:1fr;padding:18px}.field.full{grid-column:auto}form .btn,.smallprint{grid-column:auto}.hero p{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#"><span class="logo">✚</span><span>INSTANT<br>AMBULANCE</span></a>
+  <nav><a href="#services" data-en="Services" data-hi="सेवाएँ">Services</a><a href="#book" data-en="Book Ambulance" data-hi="एम्बुलेंस बुक करें">Book Ambulance</a><a href="#partners" data-en="For Owners" data-hi="मालिकों के लिए">For Owners</a><a href="#about" data-en="About" data-hi="हमारे बारे में">About</a></nav>
+  <button class="lang" id="langBtn" type="button">हिंदी</button>
+</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid">
+ <div><span class="eyebrow" data-en="A vision for faster emergency transport" data-hi="तेज़ आपातकालीन परिवहन की एक पहल">A vision for faster emergency transport</span>
+ <h1 data-en="Your Emergency,<br>Our Priority." data-hi="आपातकाल में,<br>हम आपके साथ।">Your Emergency,<br>Our Priority.</h1>
+ <p data-en="Find and connect with ambulance service providers more easily. Our goal is to make emergency transport discovery simpler, clearer and more accessible." data-hi="एम्बुलेंस सेवा प्रदाताओं से आसानी से जुड़ें। हमारा लक्ष्य आपातकालीन परिवहन को खोजना सरल, पारदर्शी और अधिक सुलभ बनाना है।">Find and connect with ambulance service providers more easily. Our goal is to make emergency transport discovery simpler, clearer and more accessible.</p>
+ <div class="actions"><a class="btn btn-red" href="#book" data-en="Request an Ambulance" data-hi="एम्बुलेंस के लिए अनुरोध करें">Request an Ambulance</a><a class="btn btn-outline" href="#partners" data-en="Join as a Partner" data-hi="पार्टनर बनें">Join as a Partner</a></div>
+ </div>
+ <div class="hero-art"><div class="ambulance-card"><div class="ambulance-top"><span class="ambulance-icon">🚑</span><span class="status" data-en="CONNECTING PEOPLE" data-hi="लोगों को जोड़ने का प्रयास">CONNECTING PEOPLE</span></div><h3 data-en="Ambulance network" data-hi="एम्बुलेंस नेटवर्क">Ambulance network</h3><p data-en="A platform concept to help people discover local providers." data-hi="स्थानीय एम्बुलेंस सेवाएँ खोजने में मदद करने का प्लेटफॉर्म।">A platform concept to help people discover local providers.</p><div class="route"><span class="dot"></span><span data-en="Pickup location" data-hi="पिकअप स्थान">Pickup location</span></div><div class="route"><span class="dot red"></span><span data-en="Hospital / destination" data-hi="अस्पताल / गंतव्य">Hospital / destination</span></div></div></div>
+</div></section>
+<section id="services"><div class="wrap"><div class="section-head"><h2 data-en="One platform. Multiple benefits." data-hi="एक प्लेटफॉर्म, कई फायदे।">One platform. Multiple benefits.</h2><p data-en="Designed around the needs of patients, families and ambulance service providers." data-hi="मरीजों, परिवारों और एम्बुलेंस सेवा प्रदाताओं की जरूरतों को ध्यान में रखकर।">Designed around the needs of patients, families and ambulance service providers.</p></div>
+<div class="cards">
+ <article class="card"><div class="card-icon">📍</div><h3 data-en="Find nearby services" data-hi="नज़दीकी सेवा खोजें">Find nearby services</h3><p data-en="The planned platform will help users discover ambulance providers serving their area." data-hi="प्रस्तावित प्लेटफॉर्म उपयोगकर्ताओं को उनके इलाके में सेवा देने वाले एम्बुलेंस प्रदाता खोजने में मदद करेगा।">The planned platform will help users discover ambulance providers serving their area.</p></article>
+ <article class="card"><div class="card-icon">🤝</div><h3 data-en="Support ambulance owners" data-hi="एम्बुलेंस मालिकों को सहयोग">Support ambulance owners</h3><p data-en="Help verified providers connect with more people looking for their services." data-hi="सत्यापित सेवा प्रदाताओं को अपनी सेवा खोज रहे अधिक लोगों से जोड़ने में मदद।">Help verified providers connect with more people looking for their services.</p></article>
+ <article class="card"><div class="card-icon">❤️</div><h3 data-en="Access with dignity" data-hi="सम्मान के साथ सहायता">Access with dignity</h3><p data-en="Work towards transparent information and support options for people who need assistance." data-hi="पारदर्शी जानकारी और जरूरतमंद लोगों के लिए सहायता विकल्प विकसित करने का प्रयास।">Work towards transparent information and support options for people who need assistance.</p></article>
+</div></div></section>
+<section class="booking" id="book"><div class="wrap booking-grid">
+ <div class="booking-copy"><h2 data-en="Need an ambulance?" data-hi="एम्बुलेंस चाहिए?">Need an ambulance?</h2><p data-en="Share your basic details to send an enquiry to our team. This early-stage website does not yet dispatch ambulances or confirm availability." data-hi="हमारी टीम को अनुरोध भेजने के लिए अपनी बुनियादी जानकारी दें। यह शुरुआती वेबसाइट अभी एम्बुलेंस भेजती या उपलब्धता की पुष्टि नहीं करती।">Share your basic details to send an enquiry to our team. This early-stage website does not yet dispatch ambulances or confirm availability.</p><div class="note" data-en="For an immediate life-threatening emergency in India, call 112 or your local emergency service. Do not wait for a website response." data-hi="भारत में जानलेवा आपात स्थिति में 112 या स्थानीय आपातकालीन सेवा पर कॉल करें। वेबसाइट के जवाब का इंतज़ार न करें।">For an immediate life-threatening emergency in India, call 112 or your local emergency service. Do not wait for a website response.</div></div>
+ <form id="bookingForm">
+  <div class="field"><label for="name" data-en="Your name" data-hi="आपका नाम">Your name</label><input id="name" required placeholder="Name / नाम"></div>
+  <div class="field"><label for="phone" data-en="Mobile number" data-hi="मोबाइल नंबर">Mobile number</label><input id="phone" required inputmode="tel" pattern="[0-9+\-\s]{10,15}" placeholder="Mobile number"></div>
+  <div class="field"><label for="pickup" data-en="Pickup area" data-hi="पिकअप स्थान">Pickup area</label><input id="pickup" required placeholder="Area, city / इलाका, शहर"></div>
+  <div class="field"><label for="destination" data-en="Hospital / destination" data-hi="अस्पताल / गंतव्य">Hospital / destination</label><input id="destination" placeholder="Destination"></div>
+  <div class="field full"><label for="type" data-en="Ambulance requirement" data-hi="एम्बुलेंस की आवश्यकता">Ambulance requirement</label><select id="type"><option value="Not sure">Not sure / पता नहीं</option><option value="Basic ambulance">Basic ambulance / सामान्य एम्बुलेंस</option><option value="Oxygen support">Oxygen support / ऑक्सीजन सुविधा</option><option value="Advanced life support">Advanced life support / एडवांस लाइफ सपोर्ट</option><option value="Patient transfer">Patient transfer / मरीज स्थानांतरण</option></select></div>
+  <div class="field full"><label for="details" data-en="Additional details (optional)" data-hi="अन्य जानकारी (वैकल्पिक)">Additional details (optional)</label><textarea id="details" placeholder="Any other information"></textarea></div>
+  <button class="btn btn-red" type="submit" data-en="Send enquiry on WhatsApp" data-hi="WhatsApp पर अनुरोध भेजें">Send enquiry on WhatsApp</button>
+  <p class="smallprint" data-en="Submitting opens WhatsApp with your message. Please share only information needed to handle your enquiry." data-hi="सबमिट करने पर WhatsApp में आपका संदेश खुलेगा। केवल अनुरोध के लिए जरूरी जानकारी साझा करें।">Submitting opens WhatsApp with your message. Please share only information needed to handle your enquiry.</p>
+ </form>
+</div></section>
+<section class="partner" id="partners"><div class="wrap"><div class="partner-box"><div><h2 data-en="Are you an ambulance owner?" data-hi="क्या आप एम्बुलेंस मालिक हैं?">Are you an ambulance owner?</h2><p data-en="Become an early network partner. Tell us about your vehicle, service area and availability. We are currently building our provider network." data-hi="हमारे शुरुआती नेटवर्क पार्टनर बनें। अपनी गाड़ी, सेवा क्षेत्र और उपलब्धता की जानकारी दें। हम अभी सेवा प्रदाताओं का नेटवर्क बना रहे हैं।">Become an early network partner. Tell us about your vehicle, service area and availability. We are currently building our provider network.</p></div><a class="btn btn-red" href="https://wa.me/917428090208?text=I%20am%20interested%20in%20joining%20the%20Instant%20Ambulance%20provider%20network." target="_blank" rel="noopener" data-en="Register interest" data-hi="जुड़ने में रुचि दर्ज करें">Register interest</a></div></div></section>
+<section id="about"><div class="wrap"><div class="section-head"><h2 data-en="How we plan to make it work" data-hi="हम इसे कैसे साकार करना चाहते हैं">How we plan to make it work</h2><p data-en="Starting locally, learning from providers and building responsibly." data-hi="स्थानीय स्तर से शुरुआत, सेवा प्रदाताओं से सीखना और जिम्मेदारी से आगे बढ़ना।">Starting locally, learning from providers and building responsibly.</p></div><div class="steps">
+ <div class="step"><h3 data-en="Build the local network" data-hi="स्थानीय नेटवर्क बनाना">Build the local network</h3><p data-en="Connect with ambulance operators and verify relevant documents before listing." data-hi="एम्बुलेंस संचालकों से जुड़ना और सूचीबद्ध करने से पहले जरूरी दस्तावेजों की जाँच।">Connect with ambulance operators and verify relevant documents before listing.</p></div>
+ <div class="step"><h3 data-en="Make discovery easier" data-hi="सेवा खोजना आसान बनाना">Make discovery easier</h3><p data-en="Develop clear service information, enquiry and booking workflows." data-hi="सेवा की स्पष्ट जानकारी, अनुरोध और बुकिंग प्रक्रिया विकसित करना।">Develop clear service information, enquiry and booking workflows.</p></div>
+ <div class="step"><h3 data-en="Expand with trust" data-hi="भरोसे के साथ विस्तार">Expand with trust</h3><p data-en="Improve the service with feedback, safety checks and reliable operations." data-hi="फीडबैक, सुरक्षा जाँच और भरोसेमंद संचालन के साथ सेवा बेहतर बनाना।">Improve the service with feedback, safety checks and reliable operations.</p></div>
+</div></div></section>
+</main>
+<footer><div class="wrap"><div class="foot"><div class="brand"><span class="logo">✚</span><span>INSTANT AMBULANCE</span></div><div><strong data-en="Contact" data-hi="संपर्क">Contact</strong><br><a href="tel:+917428090208">7428090208</a> · <a href="tel:+918954951948">8954951948</a></div><div><small>Delhi, India · Building a pan-India vision</small></div></div><p class="disclaimer" data-en="Instant Ambulance is currently an early-stage concept and provider-network initiative. This website is an informational prototype, not a live ambulance dispatch service. Provider availability, response time, prices and service quality are not guaranteed. Always use official emergency services for urgent emergencies." data-hi="Instant Ambulance अभी शुरुआती अवधारणा और सेवा-प्रदाता नेटवर्क बनाने की पहल है। यह वेबसाइट जानकारी देने वाला प्रारंभिक नमूना है, लाइव एम्बुलेंस डिस्पैच सेवा नहीं। उपलब्धता, पहुँचने का समय, कीमत या सेवा गुणवत्ता की गारंटी नहीं है। तत्काल आपात स्थिति में आधिकारिक आपातकालीन सेवाओं का उपयोग करें।">Instant Ambulance is currently an early-stage concept and provider-network initiative. This website is an informational prototype, not a live ambulance dispatch service. Provider availability, response time, prices and service quality are not guaranteed. Always use official emergency services for urgent emergencies.</p><small>© <span id="year"></span> Instant Ambulance. All rights reserved.</small></div></footer>
+<script>
+let currentLang='en';
+const langBtn=document.getElementById('langBtn');
+function setLang(lang){currentLang=lang;document.documentElement.lang=lang;document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[lang]});langBtn.textContent=lang==='en'?'हिंदी':'English';}
+langBtn.addEventListener('click',()=>setLang(currentLang==='en'?'hi':'en'));
+document.getElementById('bookingForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const val=id=>document.getElementById(id).value.trim();
+ const msg=`Instant Ambulance enquiry\nName: ${val('name')}\nMobile: ${val('phone')}\nPickup: ${val('pickup')}\nDestination: ${val('destination')||'Not specified'}\nRequirement: ${val('type')}\nDetails: ${val('details')||'None'}\n\nPlease confirm whether a suitable provider is available.`;
+ window.open('https://wa.me/917428090208?text='+encodeURIComponent(msg),'_blank','noopener');
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body></html>
